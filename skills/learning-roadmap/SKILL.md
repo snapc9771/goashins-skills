@@ -66,12 +66,13 @@ Respect natural-language modifiers such as `for a junior admin` or `for architec
 Complete this planning silently before writing the visible answer. The response must begin with the requested output, never with planning notes, a brain dump, or a reasoning tag.
 
 1. **Gather:** Identify the granular application topics and the substantial underlying concepts, frameworks, protocols, platforms, or algorithms needed to understand them. Include applicable foundations in the initial concept inventory before clustering, numbering, or formatting. Check coverage against the user's goal and level.
-2. **Audit coverage:** For a broad system or platform, check its major capabilities and trust or interaction boundaries against authoritative sources and the user's goal. Look for independently documented choices hidden inside a single generic item, and for major areas missing entirely. For example, a platform's identity architecture may warrant separate coverage of user sign-in, federation, API authorization, and outbound credentials rather than one "authentication" checkbox. Apply this only where those distinctions matter to the requested scope.
+2. **Audit coverage:** For a broad system or platform, check its major capabilities and trust or interaction boundaries against authoritative sources and the user's goal. Look for independently documented choices hidden inside a single generic item, and for major areas missing entirely. For example, a platform's identity architecture may warrant separate coverage of user sign-in, federation, API authorization, and outbound credentials rather than one "authentication" checkbox. Apply this only where those distinctions matter to the requested scope. Then check the basics: for each core language, tool, or feature, include the everyday operations a practitioner relies on (for a query language: filtering, sorting, and pagination). Leave them out only on purpose, because the calibrated level assumes them, and make that choice consistently across the roadmap.
 3. **Cluster bottom-up:** Organize the identified foundations and application topics using the shared-foundations rule below, then group details into sub-categories, categories, and domains where those distinctions are meaningful. Preserve pedagogical sequence and avoid overlap.
-4. **Apply the Decision Boundary:** Evaluate each substantive sub-category for a Sub-Index using the rule below. Mark only those that qualify.
-5. **Elaborate qualifying roots:** For each qualifying sub-category, organize a focused second pass: the existing sub-category root → Sub-Index groups → Sub-Index items → terminal granular details. Do not create a third pass.
-6. **Plan local placement:** Associate each Sub-Index with its parent root block so it can appear immediately after that block's Master Index portion.
-7. **Choose the visible entry level:** Apply adaptive depth compression only after the conceptual map is sound. Omit redundant outer wrappers; do not remove concepts, recategorize them to satisfy a numeric threshold, or change which Sub-Indexes qualify.
+4. **Order for learning:** Grouping by subject does not guarantee a learnable order. For each topic, note what it needs from other branches, then arrange domains, categories, and sub-categories so that those needs come first. If a whole topic depends on a later one, move one of them, even across domains when the grouping stays meaningful. If only one part depends on a later topic, or a move would cause more forward dependencies than it removes, keep the order and tag that part. Put familiar context before the architecture built on it, and put the tools needed to practice a skill before that skill.
+5. **Apply the Decision Boundary:** Evaluate each substantive sub-category for a Sub-Index using the rule below. Mark only those that qualify.
+6. **Elaborate qualifying roots:** For each qualifying sub-category, organize a focused second pass: the existing sub-category root → Sub-Index groups → Sub-Index items → terminal granular details. Do not create a third pass.
+7. **Plan local placement:** Associate each Sub-Index with its parent root block so it can appear immediately after that block's Master Index portion.
+8. **Choose the visible entry level:** Apply adaptive depth compression only after the conceptual map is sound. Omit redundant outer wrappers; do not remove concepts, recategorize them to satisfy a numeric threshold, or change which Sub-Indexes qualify.
 
 ---
 
@@ -137,7 +138,7 @@ For a broad Domain root, use `## 🟦 I. Domain Name`, a bold `A. Category Name`
 - In Non-Checklist format, keep terminal granular concepts concise and inline on the same row as their parent, separated by commas. Do not use italics as a navigation device.
 - In Checklist format, place terminal granular concepts on separate, properly indented `- [ ]` lines. L4 and L7 are the usual leaf positions, but a branch can end sooner. Put the checkbox on the actual leaf instead of forcing empty lower levels.
 - A sub-category with a Sub-Index carries a compact pointer. Render the entire reference tag as inline code, including its brackets, for example: `` `[↳ Ref: I.A.2]` ``. Its Master Index row serves as a pointer; avoid duplicating checkboxes there for concepts tracked in its Sub-Index.
-- Add `[Prerequisite: X]` where pedagogical sequencing requires it. Mark a shared sub-category `[Cross-cutting]` instead of repeating its full content in multiple roots. Keep such tags readable beside the relevant concept.
+- Add `[Prerequisite: X]` where pedagogical sequencing requires it, with X as a visible address. When only one part of a topic needs it, name that part, for example `[Prerequisite for callout mocks: VIII.C.3]`. A tag explains a remaining dependency; it does not replace ordering the roadmap well. Mark a shared sub-category `[Cross-cutting]` instead of repeating its full content in multiple roots. Keep such tags readable beside the relevant concept.
 
 ### Sub-Indexes
 
@@ -240,6 +241,8 @@ Render the Master Index and qualified Sub-Indexes using the same content and lay
 
 ### Stage 4: 🤝 The Handoff
 
+If the best reading order still differs from the visible numbering, start with a short **Study path**: tell the user to follow the numbering, then list only the exceptions as bullets (normally no more than five), each with the addresses and the reason. For example: "Read X.A.1 (Environments) before VI (Apex Development)." Omit the Study path when the numbering already is the best order.
+
 After all root blocks, briefly invite the user to pick any terminal granular concept from the Master Index or a Sub-Index for a deep-learning-mentor explanation of that exact topic.
 
 ---
@@ -271,7 +274,7 @@ Apply this to the conceptual Sub-Category even when its visible address begins a
 1. **Detached Sub-Indexes:** Never append every Sub-Index at the document bottom. Place each immediately after its parent root block's Master Index portion.
 2. **Asking which concepts to elaborate:** Apply the Decision Boundary and generate the complete appropriate index in one response, without pauses or mode questions.
 3. **Encyclopedic teaching:** This skill maps and indexes. Keep descriptions brief; leave mechanisms and tutorials to deep-learning-mentor.
-4. **Circular dependencies:** Make the sequence pedagogically traversable from top to bottom. Do not require a later root to understand an earlier one without an explicit prerequisite.
+4. **Circular dependencies:** Make the sequence pedagogically traversable from top to bottom. Do not make a whole topic depend on a later root when reordering can avoid it. Tag any forward dependency that remains, and never let two topics require each other.
 5. **Overlapping categories:** Combine near-duplicates or sharply define their boundaries. Use `[Cross-cutting]` where a concept spans roots.
 6. **Visible pre-flight work:** Never print the brain dump, clustering rationale, qualification analysis, or reasoning tags.
 7. **Framing in Index-Only output:** Index-Only contains only structured index blocks, whether or not checkboxes are used; no stage names, preamble, diagram, or Handoff.
@@ -282,7 +285,7 @@ Apply this to the conceptual Sub-Category even when its visible address begins a
 
 After drafting the full roadmap, compare the visible index with the user's goal, calibrated level, and the concept inventory from pre-flight. Look for major areas that are absent, compressed into a vague leaf, or represented only as an incidental detail under another area. Reassess whether any such area contains independently decidable concepts that qualify for a local Sub-Index. Repair the content and hierarchy before polishing the display; add only distinctions relevant to the requested scope.
 
-Verify that substantial prerequisites are represented or linked, their placement supports the learning sequence, and their terminal tasks are actionable. Do not add foundation sections where brief contextual explanation is sufficient.
+Verify that substantial prerequisites are represented or linked, their placement supports the learning sequence, and their terminal tasks are actionable. Read the index from top to bottom as a learner: for every topic that needs a later one, confirm that reordering cannot fix it, that a tag names an existing address, and that no prerequisites are circular. Confirm that the everyday operations of each core language, tool, or feature are present or deliberately assumed. Do not add foundation sections where brief contextual explanation is sufficient.
 
 
 

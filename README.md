@@ -70,7 +70,8 @@ context and asks when an unresolved choice would materially change the explanati
 The default **Detailed + Checklist** output contains a short orientation
 (the *Epitome*), a Mermaid overview, and a sequenced Master Index. Complex
 sub-categories receive local Sub-Indexes beside their parent block, followed by
-a handoff to deeper learning.
+a handoff to deeper learning. The handoff adds a short study path when the best
+reading order differs from the numbering.
 
 Two independent choices control the output:
 
@@ -80,8 +81,9 @@ Two independent choices control the output:
 | Tracking | **Checklist:** checkboxes on terminal study concepts | **Non-Checklist:** concise inline concepts |
 
 Shared prerequisites appear before their applications and are covered once.
-Coverage checks look for missing areas and distinct architectural choices hidden
-inside generic labels. Sub-Indexes stop after one expansion pass; mechanisms and
+Topics are ordered by what they depend on, and tags mark the dependencies that
+remain. Coverage checks look for missing areas, missing everyday basics, and
+distinct architectural choices hidden inside generic labels. Sub-Indexes stop after one expansion pass; mechanisms and
 tutorials belong in the mentor.
 
 ```text
